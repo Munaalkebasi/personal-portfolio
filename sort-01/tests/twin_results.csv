@@ -1,0 +1,8 @@
+case,result,cycle_ms
+Red digital twin,PASS,4240
+Blue digital twin,PASS,4320
+Unknown digital twin,PASS,
+Jammed transfer,PASS,
+Wrong destination,PASS,
+E-stop latch and reset,PASS,
+Sequential two-part cycle,PASS,

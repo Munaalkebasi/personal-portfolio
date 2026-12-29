@@ -1,0 +1,19 @@
+item,quantity,specification,status
+Frame rails and cross members,1 set,600 x 180 mm nominal,concept
+Belt,1,120 mm wide approximate 1246 mm loop,verify pulley geometry
+Rollers,2,40 mm diameter 130 mm face,concept
+Roller shafts and bearings,2 sets,10 mm shaft envelope,select fits
+12 V DC geared motor,1,100 rpm nominal >=0.20 N m continuous,verify load and stall
+Arduino Uno,1,ATmega328P,proposed
+Motor driver,1,TB6612FNG breakout,provisional verify current/thermal
+Color sensor,1,TCS34725 5 V-compatible breakout,proposed
+Beam break sensors,3,5 V-compatible active-low digital,proposed
+Servo,1,5 V >=0.25 N m nominal torque,verify loaded torque
+Diverter arm,1,125 mm printable concept,check horn and clearances
+Chutes,2,red straight and blue side,concept
+12 V regulated DC supply,1,5 A nominal,verify
+5 V actuator buck,1,3 A nominal,verify peak/transient
+5 V logic USB source,1,regulated supply for UNO,proposed
+E-stop power and auxiliary contact,1,DC-rated actuator interruption,requires engineering validation
+Fuses wiring and connectors,1 set,select for actual current and ratings,not yet specified
+Guards + interlock or equivalent,1 set,pinch point protection,not designed

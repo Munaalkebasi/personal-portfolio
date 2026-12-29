@@ -1,0 +1,15 @@
+case,result
+Nominal red,PASS
+Nominal blue,PASS
+Ambiguous RGB rejects,PASS
+Dark RGB rejects,PASS
+Color sample timeout,PASS
+Wrong exit,PASS
+Transfer timeout,PASS
+Blocked exit at startup,PASS
+Exit stuck,PASS
+E-stop and release latch,PASS
+Reset with blocked inspection,PASS
+Millis rollover,PASS
+Both exit sensors active,PASS
+No double count,PASS

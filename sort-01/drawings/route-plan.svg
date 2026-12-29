@@ -1,0 +1,32 @@
+<svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sortTitle" style="display:block;width:100%;height:auto;background:#060c17">
+<title id="sortTitle">SORT-01 top view. Straight red discharge and blue side chute with a 125 mm gate at the 410 mm station.</title>
+<defs>
+<pattern id="sgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#193044" stroke-width=".7"/></pattern>
+<pattern id="srib" width="16" height="120" patternUnits="userSpaceOnUse"><rect width="16" height="120" fill="#0b2031"/><path d="M1 0V120" stroke="#1c4358"/></pattern>
+<linearGradient id="steel"><stop stop-color="#22455e"/><stop offset=".48" stop-color="#7296a9"/><stop offset="1" stop-color="#162e45"/></linearGradient>
+</defs>
+<rect width="780" height="360" fill="url(#sgrid)"/>
+<g transform="translate(48 157)" font-family="monospace" font-size="15" fill="#aac7d7">
+<g stroke="#50849a" fill="none"><path d="M0 -95V-128M600 -95V-128M0 -120H246M354 -120H600M-5 -115l10 -10M595 -115l10 -10"/></g>
+<text x="300" y="-115" text-anchor="middle">600 mm</text>
+<rect y="-90" width="600" height="180" rx="7" fill="#0d1b2c" stroke="#467088" stroke-width="2"/>
+<path d="M8 -78H592M8 78H475" stroke="#25465d" stroke-width="8"/>
+<rect x="20" y="-60" width="560" height="120" fill="url(#srib)" stroke="#4c839e"/>
+<g fill="url(#steel)" stroke="#77a5b6"><rect x="10" y="-63" width="20" height="126" rx="4"/><rect x="570" y="-63" width="20" height="126" rx="4"/></g>
+<path d="M600 -60h80v120h-80" fill="#391f2b" stroke="#fa7886" stroke-width="2"/>
+<path d="M485 60v105h95V60" fill="#0c284b" stroke="#60a5fa" stroke-width="2"/>
+<text x="640" y="-32" fill="#ff9ca7" text-anchor="middle">RED</text><text x="532" y="154" fill="#92c8ff" text-anchor="middle">BLUE</text>
+<path d="M55 0h70m-12 -8 12 8-12 8M270 0h70m-12 -8 12 8-12 8" stroke="#557c91" fill="none" stroke-width="2"/>
+<g stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"><path d="M200 -60V60M565 -60V60M485 102H580"/></g>
+<g fill="#34d399"><rect x="192" y="-69" width="16" height="10"/><rect x="192" y="59" width="16" height="10"/><rect x="560" y="-69" width="10" height="10"/><rect x="560" y="59" width="10" height="10"/><rect x="480" y="95" width="10" height="14"/><rect x="575" y="95" width="10" height="14"/></g>
+<rect x="190" y="-76" width="20" height="152" rx="3" stroke="#22d3ee" fill="#22d3ee" fill-opacity=".12"/>
+<g fill="#71e9fc"><text x="200" y="-94" text-anchor="middle">RGB</text><text x="410" y="-94" text-anchor="middle">SERVO</text></g>
+<path d="M410 -55h125M410 -55l71.7 102.4" stroke="#eab960" stroke-dasharray="5 5" fill="none"/>
+<g id="sortGate" transform="rotate(55 410 -55)"><path d="M410 -55h125" stroke="#f2ba62" stroke-width="6" stroke-linecap="round"/></g>
+<circle cx="410" cy="-55" r="9" fill="#122436" stroke="#f2ba62" stroke-width="3"/>
+<rect id="sortPart" x="-20" y="-20" width="40" height="40" rx="5" transform="translate(300 0)" fill="#428bd9" stroke="#d6edff" stroke-width="2"/>
+<path d="M200 92v16M410 92v16M565 -72v-8" stroke="#568396"/>
+<text x="200" y="127" text-anchor="middle">200 mm</text><text x="410" y="127" text-anchor="middle">410 mm</text>
+<text x="0" y="171" fill="#5eead4" id="sortState">BLUE / TRANSFER</text>
+<text x="680" y="171" text-anchor="end" fill="#799bae">PLAN · mm</text>
+</g></svg>

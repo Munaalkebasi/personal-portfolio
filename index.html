@@ -1,141 +1,1191 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c131b">
-  <meta name="description" content="Muna Al-Kebasi, Mechatronic Systems Engineering student at Simon Fraser University. Software, robotics, and automation projects.">
-  <meta property="og:title" content="Muna Al-Kebasi — Engineering Portfolio">
-  <meta property="og:description" content="Selected projects, technical skills, and experience in software and mechatronics.">
-  <meta property="og:type" content="website">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muna Al-Kebasi | Engineering Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=cad-illustrations-4">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070b14;
+      --bg-card: rgba(12, 19, 34, 0.84);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.44);
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --pink: #ff6fa5;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg-void); color: var(--text-primary); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(52, 211, 153, 0.06), transparent 40%),
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 1000;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+      pointer-events: none;
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; font-weight: 600; white-space: nowrap; }
+    .brand-icon { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-cyan); display: grid; place-items: center; background: rgba(34, 211, 238, 0.08); color: var(--cyan); }
+    nav.nav-links { display: flex; align-items: center; gap: 24px; }
+    nav.nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.85rem; transition: color 0.2s ease; }
+    nav.nav-links a:hover { color: var(--cyan); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .location-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+
+    .toggle-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); padding: 5px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; cursor: pointer;
+    }
+    .toggle-btn:hover { border-color: var(--border-cyan); color: var(--text-primary); }
+    .toggle-track { width: 28px; height: 15px; border-radius: 999px; background: rgba(34, 211, 238, 0.28); position: relative; }
+    .toggle-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); position: absolute; top: 2px; left: 15px; transition: left 0.2s ease; box-shadow: 0 0 8px rgba(34, 211, 238, 0.75); }
+    body.animations-paused .toggle-track { background: rgba(100, 116, 139, 0.3); }
+    body.animations-paused .toggle-thumb { left: 2px; background: var(--text-muted); box-shadow: none; }
+    .icon-link { color: var(--text-secondary); display: inline-flex; transition: color 0.2s ease; }
+    .icon-link:hover { color: var(--cyan); }
+
+    /* Hero */
+    .hero { position: relative; padding: 72px 0 60px; overflow: hidden; }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.42; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.78); color: var(--text-secondary); text-transform: uppercase; }
+    .badge-live { color: var(--emerald); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: livePulse 2.8s ease-in-out infinite; }
+
+    h1.hero-title { font-size: clamp(2.6rem, 5.4vw, 4.2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; color: #f8fafc; margin-bottom: 12px; text-transform: uppercase; }
+    .hero-subtitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: #e2e8f0; font-weight: 500; margin-bottom: 4px; }
+    .hero-school { font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 18px; }
+    .hero-desc { max-width: 520px; color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 26px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 7px; font-size: 0.84rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+    .btn-primary { background: #f8fafc; color: #070b14; border: 1px solid #f8fafc; font-weight: 600; }
+    .btn-primary:hover { background: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.78); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .btn-ghost:hover { border-color: var(--border-cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* Hero Schematic Canvas Card */
+    .hero-visual {
+      border-radius: 14px; border: 1px solid rgba(34, 211, 238, 0.24);
+      background: linear-gradient(160deg, rgba(12, 19, 34, 0.92), rgba(7, 11, 20, 0.96));
+      padding: 16px;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 40px -15px rgba(34, 211, 238, 0.16);
+    }
+    .hud-header { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--cyan); margin-bottom: 10px; }
+    #hero-arm-canvas { width: 100%; height: 260px; display: block; border-radius: 8px; background: #060a13; border: 1px solid rgba(34, 211, 238, 0.14); }
+
+    /* Sections */
+    section { padding: 62px 0; border-top: 1px solid rgba(148, 163, 184, 0.08); }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .section-title { font-size: 1.55rem; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+
+    /* About */
+    .about-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 26px; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 26px; align-items: start; }
+    .about-card p { color: var(--text-secondary); font-size: 0.95rem; }
+    .edu-box { border-left: 2px solid var(--cyan); padding-left: 16px; }
+    .edu-title { font-weight: 600; color: var(--text-primary); font-size: 0.95rem; margin-bottom: 4px; }
+    .edu-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.75; }
+
+    /* Filter Tabs */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.7); color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--border-cyan); background: rgba(34, 211, 238, 0.12); color: var(--cyan); }
+
+    /* Projects Bento Grid */
+    .projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .proj-card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .proj-card:hover { border-color: var(--border-cyan); transform: translateY(-2px); box-shadow: 0 18px 36px -18px rgba(34, 211, 238, 0.22); }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-4 { grid-column: span 4; }
+
+    .proj-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--cyan); letter-spacing: 0.05em; margin-bottom: 5px; text-transform: uppercase; }
+    .proj-title { font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .proj-stack { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 10px; }
+    .proj-desc { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 12px; }
+
+    .cad-wrap {
+      position: relative; border-radius: 9px; overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.18); background: #060a13; margin-bottom: 14px;
+    }
+    .cad-wrap canvas { width: 100%; height: 168px; display: block; }
+    .cad-hud {
+      position: absolute; top: 8px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: rgba(34, 211, 238, 0.85);
+    }
+
+    .proj-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.1); }
+    .flow-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--emerald); background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.25); padding: 3px 8px; border-radius: 4px; }
+    .proj-status { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
+    .proj-link { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); text-decoration: none; border: 1px solid rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.08); padding: 4px 10px; border-radius: 5px; transition: all 0.2s ease; }
+    .proj-link:hover { background: rgba(34, 211, 238, 0.2); border-color: var(--cyan); }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 20px; }
+    .skill-card h3 { font-size: 0.92rem; color: var(--cyan); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { font-size: 0.76rem; color: var(--text-secondary); background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.14); padding: 3px 9px; border-radius: 5px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline-spine { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: rgba(148, 163, 184, 0.18); border-radius: 999px; }
+    #timeline-spine-fill { position: absolute; left: 0; top: 0; width: 2px; height: 0%; background: linear-gradient(180deg, var(--cyan), var(--emerald)); box-shadow: 0 0 10px rgba(34, 211, 238, 0.75); border-radius: 999px; transition: height 0.15s linear; }
+    .timeline-item { position: relative; margin-bottom: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 18px 20px; }
+    .timeline-item::before { content: ""; position: absolute; left: -26px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg-void); border: 2px solid var(--cyan); box-shadow: 0 0 8px rgba(34, 211, 238, 0.6); }
+    .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--emerald); margin-bottom: 4px; }
+    .timeline-role { font-size: 1.02rem; font-weight: 600; color: var(--text-primary); }
+    .timeline-org { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
+    .timeline-desc { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* Contact & Footer */
+    .contact-bar { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    footer { padding: 28px 0 42px; border-top: 1px solid rgba(148, 163, 184, 0.08); font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--text-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .footer-inner a { color: var(--cyan); text-decoration: none; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.45; }
+    }
+
+    body.animations-paused *, body.animations-paused *::before, body.animations-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .about-card { grid-template-columns: 1fr; }
+      .col-span-6, .col-span-4 { grid-column: span 12; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      nav.nav-links, .location-pill { display: none; }
+    }
+    @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+    /* Cursor telemetry: lightweight optical trace and local card spotlight */
+    #cursor-trace {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 80; pointer-events: none; display: none;
+    }
+    .pointer-spotlight {
+      background-image: radial-gradient(
+        245px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+        rgba(34, 211, 238, 0.105), rgba(34, 211, 238, 0.038) 42%, transparent 75%
+      );
+    }
+    @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+      #cursor-trace { display: block; }
+      body.animations-paused #cursor-trace { display: none; }
+      body.animations-paused .pointer-spotlight { background-image: none; }
+    }
+    @media (prefers-reduced-motion: reduce), (any-hover: none) {
+      #cursor-trace { display: none; }
+      .pointer-spotlight { background-image: none; }
+    }
+  .sort-feature {grid-column:1/-1;flex-direction:row;gap:26px;align-items:center}
+.sort-feature>div:first-child{flex:1;min-width:0}.sort-feature .cad-wrap{width:56%}
+@media(max-width:900px){.sort-feature{flex-direction:column;align-items:stretch}.sort-feature .cad-wrap{width:100%}}
+</style>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <div class="masthead"><span>MA / ENGINEERING PORTFOLIO</span><span>SURREY, BC · SFU</span></div>
-    <div class="identity">
-      <div><h1>Muna<br><span>Al-Kebasi.</span></h1><p class="role">Mechatronic Systems Engineering Student</p><p class="location">Simon Fraser University · Surrey, BC</p></div>
-      <div class="identity-aside"><p class="disciplines">Robotics.<br>Software.<br>Automation.</p><ul class="link-list profile-links" aria-label="Professional links">
-        <li><a href="https://github.com/Munaalkebasi">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/muna-al-kebasi">LinkedIn</a></li>
-        <li><a href="resume.pdf">Résumé (PDF)</a></li>
-      </ul></div>
+<body>
+  <div id="scroll-progress"></div>
+  <canvas id="cursor-trace" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-icon">MA</span><span>MA / ENGINEERING PORTFOLIO</span></a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <span class="location-pill">SURREY, BC · SFU</span>
+        <button id="pause-toggle" class="toggle-btn" type="button" aria-pressed="false">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span id="pause-label">Pause Animations</span>
+        </button>
+        <a class="icon-link" href="https://github.com/munaalkebasi" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/muna-al-kebasi-736719411/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 17.34V10.1H5.93v7.24h2.41ZM7.14 9.1a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8ZM18.07 17.34v-3.96c0-2.12-1.13-3.11-2.64-3.11-1.22 0-1.76.67-2.06 1.14v-.98H10.97c.03.65 0 6.91 0 6.91h2.4v-3.86c0-.21.02-.41.08-.56.17-.41.55-.84 1.2-.84.84 0 1.18.64 1.18 1.58v3.68h2.24Z"/></svg>
+        </a>
+      </div>
     </div>
-    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   </header>
-  <main id="main" class="wrap" tabindex="-1">
-    <div class="motion-control"><label><input type="checkbox" id="pause-motion"> Pause animations</label></div>
-    <section class="section" id="about" aria-labelledby="about-title">
-      <h2 id="about-title"><span class="section-number">01</span> About</h2>
-      <div class="about-grid">
-        <div class="about-copy"><p>I’m a Mechatronic Systems Engineering student at Simon Fraser University interested in robotics, software, and automation.</p><p>My work spans study tools, web applications, and hands-on robotic systems. I’m building experience in programming, computer vision, and control systems, alongside tutoring math and science.</p></div>
-        <div class="education"><h3>Education</h3><p class="degree">Bachelor of Applied Science</p><p>Mechatronic Systems Engineering<br>Simon Fraser University</p><p class="muted">Expected May 2031</p></div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <canvas id="hero-canvas"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div class="status-row">
+            <span class="badge">[ Mechatronic Systems Engineering · SFU ]</span>
+            <span class="badge badge-live"><span class="pulse-dot"></span> Online / Active</span>
+          </div>
+          <h1 class="hero-title">Muna Al-Kebasi</h1>
+          <p class="hero-subtitle">Robotics. Software. Automation.</p>
+          <p class="hero-school">Simon Fraser University · Surrey, BC · Expected May 2031</p>
+          <p class="hero-desc">
+            Mechatronic Systems Engineering student interested in robotics, software, and automation.
+            My work spans study tools, web applications, CAD systems layouts, and hands-on robotic systems.
+          </p>
+          <div class="cta-row">
+            <a href="https://github.com/munaalkebasi" target="_blank" rel="noreferrer" class="btn btn-primary">View GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/muna-al-kebasi-736719411/" target="_blank" rel="noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+            <a href="tel:6723801063" class="btn btn-ghost">672-380-1063</a>
+            <a href="#contact" class="btn btn-ghost">maa301@sfu.ca</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hud-header">
+            <span id="cad-coords">X: 142.80 · Y: 084.20 · Z: 240.50</span>
+            <span>CELL_01 // TRACKING</span>
+          </div>
+          <canvas id="hero-arm-canvas"></canvas>
+        </div>
       </div>
     </section>
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title"><span class="section-number">02</span> Selected projects</h2><p class="section-note">SOFTWARE / WEB / MECHATRONICS</p></div>
-      <article class="project-row cad-project" id="sorting-station">
-        <div class="project-heading"><p class="category">CAD project 01 / AutoCAD &amp; Mechatronics</p><h3>Automated Vision &amp; Sensor Sorting Station</h3><p class="technology">AutoCAD · 2D drafting · Mechatronics systems layout</p></div>
-        <div class="project-body"><p>A completed 2D AutoCAD concept layout of a conveyor sorting station, documenting component placement and the intended operating sequence.</p><ul class="project-details"><li>Conveyor with a DC gearmotor, photoelectric sensor, Raspberry Pi camera/mount, two pusher/diverter stations, and three collection bins.</li><li>Control box and E-stop placement, dimensions, annotations, colour-coded layers/key, and operating and design notes.</li></ul><ul class="link-list project-links"><li><a href="https://web.autocad.com/acad/me/sid/shares/drawings/b26a7093-c897-478e-9b75-06b56a9723d5/editor?data=eyJmaWxlU2hhcmVkIjoiU29ydGluZ19TdGF0aW9uLmR3ZyIsImZpcnN0TmFtZSI6Ik11bmEiLCJsYXN0TmFtZSI6IkFsLUtlYmFzaSIsInZlcnNpb24iOiI0LjUwMi4xIiwicGxhdGZvcm0iOiJkZXNrdG9wIn0">Open sorting station drawing <span class="sr-only">— Automated Vision &amp; Sensor Sorting Station</span><span aria-hidden="true">↗</span></a></li></ul><p class="technology">AutoCAD web viewer · Autodesk sign-in required</p></div>
-        <figure class="project-sketch">
-          <div class="sketch-label"><span>SORTING STATION / TOP VIEW</span><span>01</span></div>
-          <svg viewBox="0 0 320 230" role="img" aria-labelledby="sorting-art-title"><title id="sorting-art-title">Sorting station concept illustration with moving conveyor packages, a camera station, diverters, and three bins</title>
-            <g class="construction"><path d="M20 100h285M100 25v185M20 205h280"/><rect x="20" y="30" width="280" height="170"/></g>
-            <g class="drawing"><rect class="paper" x="28" y="87" width="231" height="43" rx="18"/><path d="M47 94h194M47 123h194"/><circle cx="48" cy="108" r="13"/><circle cx="238" cy="108" r="13"/><rect class="leaf" x="26" y="58" width="31" height="21"/><path d="M42 79v16"/><rect x="74" y="72" width="10" height="10"/><rect class="paper" x="102" y="48" width="31" height="24"/><circle cx="117" cy="60" r="6"/><path d="M117 72v14"/><rect class="leaf" x="153" y="154" width="40" height="34"/><rect class="leaf" x="210" y="154" width="40" height="34"/><rect class="leaf" x="271" y="89" width="30" height="41"/><path d="M173 131v23m57-23v23M259 108h12"/><path class="accent diverter" d="M165 76v23m-7 0h14M222 76v23m-7 0h14"/><rect class="paper" x="31" y="163" width="40" height="23"/><circle class="accent" cx="85" cy="175" r="7"/></g>
-            <g class="drawing accent conveyor-packages"><rect x="62" y="102" width="12" height="12"/><rect x="119" y="102" width="12" height="12"/><rect x="176" y="102" width="12" height="12"/></g>
-            <path class="camera-scan" d="M100 86h35v45h-35z"/>
-            <g class="annotation"><text x="25" y="51">MOTOR</text><text x="98" y="39">CAMERA</text><text x="143" y="67">DIVERTERS</text><text x="65" y="148">SENSOR</text><text x="160" y="176">BIN 1</text><text x="217" y="176">BIN 2</text><text x="273" y="146">BIN 3</text><text x="31" y="201">CONTROL / E-STOP</text></g>
-          </svg>
-          <figcaption><span>SENSE → INSPECT → SORT</span><span>CONCEPT ILLUSTRATION</span></figcaption>
-        </figure>
-      </article>
-      <article class="project-row cad-project" id="robot-drive-assembly">
-        <div class="project-heading"><p class="category">CAD project 02 / Mechanical assembly</p><h3>Robot Drive Assembly</h3><p class="technology">CAD · Assembly model · Technical drawing</p></div>
-        <div class="project-body"><p>A robot drive module with a corresponding assembly drawing.</p><ul class="link-list project-links"><li><a href="https://web.autocad.com/acad/me/sid/shares/drawings/6dc04264-025f-4fed-bb52-b67939e6080c/editor?data=eyJmaWxlU2hhcmVkIjoiMDBfUm9ib3RfRHJpdmVfQXNzZW1ibHkuZHdnIiwiZmlyc3ROYW1lIjoiTXVuYSIsImxhc3ROYW1lIjoiQWwtS2ViYXNpIiwidmVyc2lvbiI6IjQuNTAyLjEiLCJwbGF0Zm9ybSI6ImRlc2t0b3AifQ">Open drive module <span class="sr-only">— Robot Drive Assembly</span><span aria-hidden="true">↗</span></a></li><li><a href="https://web.autocad.com/acad/me/sid/shares/drawings/53be1533-6c3e-489b-a9b0-770362d56a16/editor?data=eyJmaWxlU2hhcmVkIjoiRHJhd2luZ18wMV9Bc3NlbWJseS5kd2ciLCJmaXJzdE5hbWUiOiJNdW5hIiwibGFzdE5hbWUiOiJBbC1LZWJhc2kiLCJ2ZXJzaW9uIjoiNC41MDIuMSIsInBsYXRmb3JtIjoiZGVza3RvcCJ9">Open assembly drawing <span class="sr-only">— Robot Drive Assembly</span><span aria-hidden="true">↗</span></a></li></ul><p class="technology">AutoCAD web viewer · Autodesk sign-in required</p></div>
-        <figure class="project-sketch">
-          <div class="sketch-label"><span>ROBOT DRIVE / MECHANICAL STUDY</span><span>02</span></div>
-          <svg viewBox="0 0 320 230" role="img" aria-labelledby="drive-art-title"><title id="drive-art-title">Concept illustration of a motor, shaft, and rotating drive wheel; illustrative geometry rather than the project CAD model</title>
-            <g class="construction"><circle cx="230" cy="112" r="75"/><path d="M230 22v185M20 112h285M32 202h251"/><path class="dashed" d="M45 67h235M45 161h235"/></g>
-            <g class="drawing"><path class="leaf" d="m37 159 32-15h137l32 28H37z"/><path d="M37 172v10h201v-10M65 144V86h79v58"/><rect class="paper" x="40" y="85" width="101" height="54" rx="9"/><ellipse cx="141" cy="112" rx="13" ry="27"/><path d="M59 88v48m12-48v48M155 107h46v10h-46"/><circle class="paper" cx="230" cy="112" r="50"/><circle cx="230" cy="112" r="40"/><circle class="leaf" cx="230" cy="112" r="12"/><circle cx="230" cy="112" r="4"/><circle cx="61" cy="168" r="3"/><circle cx="183" cy="162" r="3"/></g>
-            <g class="drawing accent drive-spokes"><path d="M230 75v23m0 28v23M193 112h23m28 0h23m-63-26 17 17m19 19 16 16m0-52-16 17m-19 19-17 16"/></g>
-            <g class="annotation"><path d="M81 83V49h36M173 104V66h20M270 145l18 23v22"/><text x="73" y="41">MOTOR</text><text x="163" y="58">SHAFT</text><text x="246" y="203">DRIVE WHEEL</text><text x="35" y="217">ASSEMBLY CONCEPT / NOT TO SCALE</text></g>
-          </svg>
-          <figcaption><span>ROTATION → MOTION</span><span>CONCEPT ILLUSTRATION</span></figcaption>
-        </figure>
-      </article>
-      <article class="project-row">
-        <div class="project-heading"><p class="category">01 / Software</p><h3>Study Sprout</h3><p class="technology">Python · Streamlit · CSS · JSON</p>
 
-</div>
-        <div class="project-body"><p>A local, single-user study task tracker with a virtual plant that grows through four stages as tasks are completed.</p><ul class="project-details"><li>Create, complete, reopen, delete, and filter tasks, with JSON storage that retains the task list between sessions.</li><li>Automated tests cover task actions, validation, corrupted data, failed writes, filters, and the completed plant state.</li></ul><ul class="link-list project-links"><li><a href="https://github.com/Munaalkebasi/Study-Sprout">GitHub <span class="sr-only">— Study Sprout</span><span aria-hidden="true">↗</span></a></li></ul></div>
-
-<figure class="project-sketch">
-  <div class="sketch-label"><span>FIELD NOTES / 01</span><span aria-hidden="true">+ + +</span></div>
-  <svg viewBox="0 0 300 210" role="img" aria-labelledby="sprout-sketch-title"><title id="sprout-sketch-title">Study Sprout concept: completed tasks support plant growth</title>
-    <g class="construction"><circle cx="164" cy="103" r="79"/><path d="M164 18v175M30 178h244"/><path d="M42 172v12m213-12v12"/></g>
-    <g class="drawing"><rect class="paper" x="42" y="55" width="80" height="104" rx="2"/><path d="M56 77h9v9h-9zM56 102h9v9h-9zM56 127h9v9h-9zM77 81h30m-30 25h30m-30 25h21"/><path class="accent" d="m56 79 4 4 8-10m-12 31 4 4 8-10"/><path d="M194 149V72"/><path class="leaf" d="M194 112c-37 1-47-21-44-39 27 0 45 13 44 39zM195 89c-1-29 18-46 43-44 2 25-14 46-43 44z"/><path d="m154 79 40 33m36-60-35 37"/><path class="paper" d="m176 148 7 28h24l8-28z"/><path d="M172 147h47v7h-47z"/></g>
-    <g class="annotation"><path d="M72 50V32h62M221 108h37v23"/><path class="dashed" d="M125 124h35m-7-5 7 5-7 5"/><text x="54" y="25">01 / TASKS</text><text x="220" y="143">02 / GROW</text></g>
-  </svg>
-  <figcaption><span>TASKS → GROWTH</span><span>CONCEPT SKETCH</span></figcaption>
-</figure>
-</article>
-      <article class="project-row">
-        <div class="project-heading"><p class="category">02 / Web development</p><h3>WEIN</h3><p class="technology">Web development · Git · Vercel</p>
-
-</div>
-        <div class="project-body"><p>A web platform for social discovery and group planning, bringing discovery and planning features into one application.</p><ul class="project-details"><li>Built reusable application components and organized discovery and planning functionality within a structured codebase.</li><li>Used Git and GitHub for version control and deployed production builds with Vercel.</li></ul><ul class="link-list project-links"><li><a href="https://wein-app-phi.vercel.app/">Live site <span class="sr-only">— WEIN</span><span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Munaalkebasi/WEIN">GitHub <span class="sr-only">— WEIN</span><span aria-hidden="true">↗</span></a></li></ul></div>
-
-<figure class="project-sketch">
-  <div class="sketch-label"><span>FIELD NOTES / 02</span><span aria-hidden="true">+ + +</span></div>
-  <svg viewBox="0 0 300 210" role="img" aria-labelledby="wein-sketch-title"><title id="wein-sketch-title">WEIN concept: discovery and shared planning connected around a meeting point</title>
-    <g class="construction"><circle cx="150" cy="108" r="78"/><circle class="dashed" cx="150" cy="108" r="55"/><path d="M150 18v179M33 108h237M43 181h218"/></g>
-    <g class="drawing"><path d="m77 80 73 28 72-40M150 108l48 52m-121-80 18 79 103 1 24-92"/><circle class="paper" cx="77" cy="80" r="17"/><circle class="paper" cx="222" cy="68" r="17"/><circle class="paper" cx="95" cy="159" r="12"/><circle class="paper" cx="198" cy="160" r="17"/><circle class="paper" cx="150" cy="108" r="23"/><circle class="blue-fill" cx="150" cy="108" r="7"/><path d="M70 80h14m-7-7v14M215 68h14m-7-7v14M191 158l5 5 10-10"/></g>
-    <g class="annotation"><path d="M60 67 43 48H18M225 47V28h-51M216 166h56"/><text x="18" y="40">DISCOVER</text><text x="174" y="21">CONNECT</text><text x="241" y="158">PLAN</text><path class="dashed" d="M90 33c40-24 91-15 117 9m-1-9 2 10-10-1"/></g>
-  </svg>
-  <figcaption><span>DISCOVERY → PLANNING</span><span>CONCEPT SKETCH</span></figcaption>
-</figure>
-</article>
-      <article class="project-row">
-        <div class="project-heading"><p class="category">03 / Mechatronics</p><h3>Autonomous robotics</h3><p class="technology">Python · Sensors · Actuators</p>
-
-</div>
-        <div class="project-body"><p>Hands-on work programming and controlling robotic systems with Python, sensors, actuators, and data acquisition.</p><p>Exploring the connection between software and physical systems, from reading sensor input to controlling movement.</p></div>
-
-<figure class="project-sketch">
-  <div class="sketch-label"><span>FIELD NOTES / 03</span><span aria-hidden="true">+ + +</span></div>
-  <svg viewBox="0 0 300 210" role="img" aria-labelledby="robot-sketch-title"><title id="robot-sketch-title">Robotics concept: an articulated arm with joints and a feedback loop</title>
-    <g class="construction"><circle cx="153" cy="104" r="80"/><circle class="dashed" cx="153" cy="104" r="66"/><path d="M153 15v179M60 104h185M56 183h190M70 178v10m163-10v10"/></g>
-    <g class="annotation"><path class="dashed" d="M81 133C47 77 94 26 150 24m-8-5 9 5-9 5M224 65c40 54 7 112-53 123m6-7-7 7 10 2"/></g>
-    <g class="drawing"><path class="leaf" d="m97 164 31-76 18 7-28 71z"/><path class="paper" d="m134 80 57-28 10 19-58 28z"/><path class="leaf" d="m193 51 22 23-12 12-22-23z"/><path d="m213 79 10 15-9 14m-14-21 1 16-11 5"/><circle class="paper" cx="137" cy="91" r="18"/><circle class="blue-fill" cx="137" cy="91" r="7"/><circle class="paper" cx="190" cy="60" r="12"/><circle class="ink-fill" cx="190" cy="60" r="4"/><path class="ink-fill" d="M94 164h33v13H94zM85 177h51v8H85z"/><circle class="paper" cx="109" cy="159" r="13"/><circle class="ink-fill" cx="109" cy="159" r="4"/></g>
-    <g class="annotation"><path d="m148 79 19-35h62M104 153l-24-22H20M213 113l16 10h48"/><rect class="dashed" x="221" y="137" width="18" height="18"/><path d="m221 137 9-7h18l-9 7m0 18 9-7v-18"/><text x="170" y="37">01 / THINK</text><text x="20" y="125">02 / BUILD</text><text x="232" y="117">03 / TEST</text></g>
-  </svg>
-  <figcaption><span>SOFTWARE ↔ SYSTEMS</span><span>CONCEPT SKETCH</span></figcaption>
-</figure>
-</article>
+    <!-- About -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <span class="section-label">01 / About</span>
+        <div class="about-card">
+          <div>
+            <h2 class="section-title">Engineering at the intersection of software &amp; physical systems</h2>
+            <p>
+              I’m a Mechatronic Systems Engineering student at Simon Fraser University interested in robotics, software, and automation.
+              My work spans study tools, web applications, CAD systems layouts, and hands-on robotic systems. I’m building experience in
+              programming, computer vision, and control systems, alongside tutoring math and science.
+            </p>
+          </div>
+          <div class="edu-box">
+            <div class="edu-title">Bachelor of Applied Science</div>
+            <div class="edu-meta">
+              Mechatronic Systems Engineering<br />
+              Simon Fraser University<br />
+              Surrey, BC<br />
+              Expected May 2031
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title"><span class="section-number">03</span> Technical skills</h2>
-      <dl class="skills-list">
-        <div><dt>Programming</dt><dd>Python · C · C++ · MATLAB</dd></div>
-        <div><dt>Software &amp; tools</dt><dd>Git &amp; GitHub · Linux · Streamlit · CSS · JSON · Vercel</dd></div>
-        <div><dt>Robotics &amp; control</dt><dd>Arduino · Microcontrollers · PID control · Sensors &amp; actuators · Data acquisition · Robotic systems</dd></div>
-        <div><dt>Computer vision</dt><dd>OpenCV · Image processing · Colour &amp; object detection · Shape recognition</dd></div>
-        <div><dt>Engineering &amp; lab</dt><dd>SolidWorks · Simulink · LabVIEW · LTspice · Oscilloscopes · Multimeters · Soldering · 3D printing</dd></div>
-        <div><dt>CAD &amp; systems layout</dt><dd>AutoCAD · 2D drafting · Dimensions · Layers · Annotations · Conveyor layout · DC motor placement · Photoelectric sensing · Raspberry Pi camera station · Mechatronics systems layout</dd></div>
-      </dl>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <span class="section-label">02 / Selected Projects</span>
+        <h2 class="section-title">Software, Web, CAD &amp; Mechatronics</h2>
+
+        <div class="filter-row" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All (6)</button>
+          <button class="filter-btn" data-filter="cad">CAD &amp; Mechanical</button>
+          <button class="filter-btn" data-filter="software">Software &amp; Web</button>
+          <button class="filter-btn" data-filter="robotics">Mechatronics</button>
+        </div>
+
+        <div class="projects-grid"><article class="proj-card sort-feature" data-category="cad robotics software">
+<div><div class="proj-kicker">SORT-01 / Automation simulation</div>
+<h3 class="proj-title">Automated Industrial Sorting System</h3>
+<div class="proj-stack">C++ · Arduino · OpenSCAD · JavaScript</div>
+<p class="proj-desc">A simulated conveyor reads each part’s colour, sets a servo gate and checks the exit sensor before counting it. Try a jam or a wrong turn to see how the controller responds.</p>
+<p class="proj-desc">14 controller tests and 7 simulation tests passed. Physical testing is still pending.</p>
+<div class="proj-footer"><a class="proj-link" href="sort-01/index.html#simulation">Run simulation ↗</a><a class="proj-link" href="sort-01/docs/SORT-01_Engineering_Report.pdf">Report ↗</a><a class="proj-link" href="https://github.com/Munaalkebasi/personal-portfolio/tree/main/sort-01">GitHub ↗</a></div></div>
+<div class="cad-wrap" style="margin:0"><svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sortTitle" style="display:block;width:100%;height:auto;background:#060c17">
+<title id="sortTitle">SORT-01 top view. Straight red discharge and blue side chute with a 125 mm gate at the 410 mm station.</title>
+<defs>
+<pattern id="sgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#193044" stroke-width=".7"/></pattern>
+<pattern id="srib" width="16" height="120" patternUnits="userSpaceOnUse"><rect width="16" height="120" fill="#0b2031"/><path d="M1 0V120" stroke="#1c4358"/></pattern>
+<linearGradient id="steel"><stop stop-color="#22455e"/><stop offset=".48" stop-color="#7296a9"/><stop offset="1" stop-color="#162e45"/></linearGradient>
+</defs>
+<rect width="780" height="360" fill="url(#sgrid)"/>
+<g transform="translate(48 157)" font-family="monospace" font-size="15" fill="#aac7d7">
+<g stroke="#50849a" fill="none"><path d="M0 -95V-128M600 -95V-128M0 -120H246M354 -120H600M-5 -115l10 -10M595 -115l10 -10"/></g>
+<text x="300" y="-115" text-anchor="middle">600 mm</text>
+<rect y="-90" width="600" height="180" rx="7" fill="#0d1b2c" stroke="#467088" stroke-width="2"/>
+<path d="M8 -78H592M8 78H475" stroke="#25465d" stroke-width="8"/>
+<rect x="20" y="-60" width="560" height="120" fill="url(#srib)" stroke="#4c839e"/>
+<g fill="url(#steel)" stroke="#77a5b6"><rect x="10" y="-63" width="20" height="126" rx="4"/><rect x="570" y="-63" width="20" height="126" rx="4"/></g>
+<path d="M600 -60h80v120h-80" fill="#391f2b" stroke="#fa7886" stroke-width="2"/>
+<path d="M485 60v105h95V60" fill="#0c284b" stroke="#60a5fa" stroke-width="2"/>
+<text x="640" y="-32" fill="#ff9ca7" text-anchor="middle">RED</text><text x="532" y="154" fill="#92c8ff" text-anchor="middle">BLUE</text>
+<path d="M55 0h70m-12 -8 12 8-12 8M270 0h70m-12 -8 12 8-12 8" stroke="#557c91" fill="none" stroke-width="2"/>
+<g stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"><path d="M200 -60V60M565 -60V60M485 102H580"/></g>
+<g fill="#34d399"><rect x="192" y="-69" width="16" height="10"/><rect x="192" y="59" width="16" height="10"/><rect x="560" y="-69" width="10" height="10"/><rect x="560" y="59" width="10" height="10"/><rect x="480" y="95" width="10" height="14"/><rect x="575" y="95" width="10" height="14"/></g>
+<rect x="190" y="-76" width="20" height="152" rx="3" stroke="#22d3ee" fill="#22d3ee" fill-opacity=".12"/>
+<g fill="#71e9fc"><text x="200" y="-94" text-anchor="middle">RGB</text><text x="410" y="-94" text-anchor="middle">SERVO</text></g>
+<path d="M410 -55h125M410 -55l71.7 102.4" stroke="#eab960" stroke-dasharray="5 5" fill="none"/>
+<g id="sortGate" transform="rotate(55 410 -55)"><path d="M410 -55h125" stroke="#f2ba62" stroke-width="6" stroke-linecap="round"/></g>
+<circle cx="410" cy="-55" r="9" fill="#122436" stroke="#f2ba62" stroke-width="3"/>
+<rect id="sortPart" x="-20" y="-20" width="40" height="40" rx="5" transform="translate(300 0)" fill="#428bd9" stroke="#d6edff" stroke-width="2"/>
+<path d="M200 92v16M410 92v16M565 -72v-8" stroke="#568396"/>
+<text x="200" y="127" text-anchor="middle">200 mm</text><text x="410" y="127" text-anchor="middle">410 mm</text>
+<text x="0" y="171" fill="#5eead4" id="sortState">BLUE / TRANSFER</text>
+<text x="680" y="171" text-anchor="end" fill="#799bae">PLAN · mm</text>
+</g></svg></div></article>
+          <!-- Sorting Station -->
+          <article class="proj-card col-span-6" data-category="cad robotics">
+            <div>
+              <div class="proj-kicker">CAD Project 01 / AutoCAD &amp; Mechatronics</div>
+              <h3 class="proj-title">Automated Vision &amp; Sensor Sorting Station</h3>
+              <div class="proj-stack">AutoCAD · 2D drafting · Mechatronics systems layout</div>
+              <p class="proj-desc">Completed 2D AutoCAD concept layout with DC gearmotor conveyor, photoelectric sensor, Raspberry Pi camera/mount, two diverter stations, three bins, control box, and E-stop.</p>
+              <div class="cad-wrap">
+                <div class="cad-hud"><span>VIEW: CONVEYOR SECTION</span><span>CAM_FOV: ACTIVE</span></div>
+                <canvas id="sim-sorter"></canvas>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="flow-tag">SENSE → INSPECT → SORT</span>
+              <span class="proj-status">Concept Layout · Archive</span>
+            </div>
+          </article>
+
+          <!-- Robot Drive Assembly -->
+          <article class="proj-card col-span-6" data-category="cad robotics">
+            <div>
+              <div class="proj-kicker">CAD Project 02 / Mechanical Assembly</div>
+              <h3 class="proj-title">Robot Drive Assembly</h3>
+              <div class="proj-stack">CAD · Assembly model · Technical drawing</div>
+              <p class="proj-desc">Robot drive module with motor housing, shaft, pillow-block bearings, meshing spur gears, and rotating drive wheel assembly drawing.</p>
+              <div class="cad-wrap">
+                <div class="cad-hud"><span>RATIO: 3.5:1</span><span>MESH_LOCK</span></div>
+                <canvas id="sim-drive"></canvas>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="flow-tag">ROTATION → MOTION</span>
+              <span class="proj-status">Assembly Drawing · Archive</span>
+            </div>
+          </article>
+
+          <!-- Study Sprout -->
+          <article class="proj-card col-span-4" data-category="software">
+            <div>
+              <div class="proj-kicker">01 / Software</div>
+              <h3 class="proj-title">Study Sprout</h3>
+              <div class="proj-stack">Python · Streamlit · CSS · JSON</div>
+              <p class="proj-desc">Local single-user study task tracker with a virtual cherry blossom that blooms through four stages as tasks are completed, backed by JSON persistence and automated tests.</p>
+              <div class="cad-wrap">
+                <div class="cad-hud"><span>STAGE: 04 / BLOOMING</span><span>JSON_SYNC</span></div>
+                <canvas id="sim-sprout"></canvas>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="flow-tag">TASKS → GROWTH</span>
+              <a class="proj-link" href="https://munaalkebasi.github.io/Study-Sprout/" target="_blank" rel="noreferrer">Live Site ↗</a>
+            </div>
+          </article>
+
+          <!-- WEIN -->
+          <article class="proj-card col-span-4" data-category="software">
+            <div>
+              <div class="proj-kicker">02 / Web Development</div>
+              <h3 class="proj-title">WEIN</h3>
+              <div class="proj-stack">Web development · Git · Vercel</div>
+              <p class="proj-desc">Social discovery and group planning web platform built with reusable components, structured codebase organization, and Vercel deployment.</p>
+              <div class="cad-wrap">
+                <div class="cad-hud"><span>SONAR_MESH: 05</span><span>PKT_TRANSIT</span></div>
+                <canvas id="sim-wein"></canvas>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="flow-tag">DISCOVER → PLAN</span>
+              <a class="proj-link" href="https://wein-app-phi.vercel.app/" target="_blank" rel="noreferrer">Live Site ↗</a>
+            </div>
+          </article>
+
+          <!-- Autonomous Robotics -->
+          <article class="proj-card col-span-4" data-category="robotics">
+            <div>
+              <div class="proj-kicker">03 / Mechatronics</div>
+              <h3 class="proj-title">Autonomous Robotics</h3>
+              <div class="proj-stack">Python · Sensors · Actuators · DAQ</div>
+              <p class="proj-desc">Hands-on work programming and controlling robotic systems with Python, sensors, actuators, and closed-loop data acquisition.</p>
+              <div class="cad-wrap">
+                <div class="cad-hud"><span>LOOP: 100Hz</span><span>PID_ACTIVE</span></div>
+                <canvas id="sim-robotics"></canvas>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="flow-tag">SOFTWARE ↔ SYSTEMS</span>
+              <span class="proj-status">Lab &amp; Control Study</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading"><h2 id="experience-title"><span class="section-number">04</span> Experience</h2><a href="resume.pdf">Full résumé (PDF)</a></div>
-      <article class="experience-row"><p class="date">2023 — Present</p><div><h3>Private Tutor</h3><p class="organization">Self-employed · Surrey, BC</p><p>Teach math and science through step-by-step explanations tailored to each student. Manage scheduling, lesson planning, pricing, and client communication.</p></div></article>
-      <article class="experience-row"><p class="date">Sep 2026</p><div><h3>HIVE Volunteer</h3><p class="organization">SFU Welcome Day</p><p>Supported orientation activities and helped welcome incoming students to the SFU community.</p></div></article>
-      <article class="experience-row"><p class="date">2022 — 2025</p><div><h3>Youth Mentor &amp; Club Leader</h3><p class="organization">Johnston Heights Secondary</p><p>Helped lead Robotics Club and Culture Club activities, supporting students with coursework and collaborative projects.</p></div></article>
-      <article class="experience-row"><p class="date">Sep 2022 — Jun 2025</p><div><h3>Customer Service &amp; Prep Cook</h3><p class="organization">Enver Creek &amp; Johnston Heights Secondary</p><p>Worked in a high-volume cafeteria environment with a focus on service quality, accuracy, food safety, and reliability.</p></div></article>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <span class="section-label">03 / Technical Skills</span>
+        <h2 class="section-title">Stack &amp; Engineering Toolkit</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">C</span><span class="skill-tag">C++</span><span class="skill-tag">MATLAB</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Software &amp; Tools</h3>
+            <div class="skill-tags"><span class="skill-tag">Git &amp; GitHub</span><span class="skill-tag">Linux</span><span class="skill-tag">Streamlit</span><span class="skill-tag">CSS</span><span class="skill-tag">JSON</span><span class="skill-tag">Vercel</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Robotics &amp; Control</h3>
+            <div class="skill-tags"><span class="skill-tag">Arduino</span><span class="skill-tag">Microcontrollers</span><span class="skill-tag">PID Control</span><span class="skill-tag">Sensors &amp; Actuators</span><span class="skill-tag">Data Acquisition</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Computer Vision</h3>
+            <div class="skill-tags"><span class="skill-tag">OpenCV</span><span class="skill-tag">Image Processing</span><span class="skill-tag">Colour &amp; Object Detection</span><span class="skill-tag">Shape Recognition</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Engineering &amp; Lab</h3>
+            <div class="skill-tags"><span class="skill-tag">SolidWorks</span><span class="skill-tag">Simulink</span><span class="skill-tag">LabVIEW</span><span class="skill-tag">LTspice</span><span class="skill-tag">Oscilloscopes</span><span class="skill-tag">Multimeters</span><span class="skill-tag">Soldering</span><span class="skill-tag">3D Printing</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>CAD &amp; Systems Layout</h3>
+            <div class="skill-tags"><span class="skill-tag">AutoCAD</span><span class="skill-tag">2D Drafting</span><span class="skill-tag">Dimensions &amp; Layers</span><span class="skill-tag">Conveyor Layout</span><span class="skill-tag">Raspberry Pi Camera Station</span></div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title"><span class="section-number">05</span> Contact</h2><ul class="link-list contact-links"><li><a href="mailto:maa301@sfu.ca">maa301@sfu.ca</a></li><li><a href="https://github.com/Munaalkebasi">GitHub</a></li><li><a href="https://linkedin.com/in/muna-al-kebasi">LinkedIn</a></li><li><a href="resume.pdf">Résumé (PDF)</a></li></ul></section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <span class="section-label">04 / Experience</span>
+        <h2 class="section-title">Leadership, Teaching &amp; Campus Involvement</h2>
+        <div class="timeline" id="experience-timeline">
+          <div class="timeline-spine"><div id="timeline-spine-fill"></div></div>
+          <div class="timeline-item">
+            <div class="timeline-date">2023 — Present</div>
+            <div class="timeline-role">Private Tutor</div>
+            <div class="timeline-org">Self-employed · Surrey, BC</div>
+            <p class="timeline-desc">Teach math and science through step-by-step explanations tailored to each student. Manage scheduling, lesson planning, pricing, and client communication.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Sep 2026</div>
+            <div class="timeline-role">HIVE Volunteer</div>
+            <div class="timeline-org">SFU Welcome Day</div>
+            <p class="timeline-desc">Supported orientation activities and helped welcome incoming students to the SFU community.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2022 — 2025</div>
+            <div class="timeline-role">Youth Mentor &amp; Club Leader</div>
+            <div class="timeline-org">Johnston Heights Secondary</div>
+            <p class="timeline-desc">Helped lead Robotics Club and Culture Club activities, supporting students with coursework and collaborative projects.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Sep 2022 — Jun 2025</div>
+            <div class="timeline-role">Customer Service &amp; Prep Cook</div>
+            <div class="timeline-org">Enver Creek &amp; Johnston Heights Secondary</div>
+            <p class="timeline-desc">Worked in a high-volume cafeteria environment with a focus on service quality, accuracy, food safety, and reliability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <span class="section-label">05 / Contact</span>
+        <div class="contact-bar">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 6px;">Let’s build something reliable.</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">Open to robotics, software, and engineering collaborations.</p>
+          </div>
+          <div class="cta-row">
+            <button id="copy-email" class="btn btn-primary" type="button">Copy maa301@sfu.ca</button>
+            <a href="tel:6723801063" class="btn btn-ghost">Call 672-380-1063</a>
+            <a href="https://github.com/munaalkebasi" target="_blank" rel="noreferrer" class="btn btn-ghost">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/muna-al-kebasi-736719411/" target="_blank" rel="noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer wrap"><p>© 2026 Muna Al-Kebasi · Surrey, BC</p><a href="#top">Back to top ↑</a></footer>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Muna Al-Kebasi · Surrey, BC · 672-380-1063</span>
+      <a href="resume.pdf">Résumé ↗</a><a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Pause toggle
+    let paused = false;
+    const pauseBtn = document.getElementById('pause-toggle');
+    const pauseLabel = document.getElementById('pause-label');
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      document.body.classList.toggle('animations-paused', paused);
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseLabel.textContent = paused ? 'Resume Animations' : 'Pause Animations';
+    });
+
+    // Scroll progress & timeline spine
+    const progressBar = document.getElementById('scroll-progress');
+    const timeline = document.getElementById('experience-timeline');
+    const spineFill = document.getElementById('timeline-spine-fill');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      progressBar.style.width = `${Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100)}%`;
+      if (timeline && spineFill) {
+        const rect = timeline.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - rect.top) / rect.height));
+        spineFill.style.height = `${p * 100}%`;
+      }
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // CAD coords
+    const cadCoords = document.getElementById('cad-coords');
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth * 400).toFixed(2).padStart(6, '0');
+      const y = (e.clientY / window.innerHeight * 240).toFixed(2).padStart(6, '0');
+      cadCoords.textContent = `X: ${x} · Y: ${y} · Z: 240.50`;
+    });
+
+    // Filter tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projCards = document.querySelectorAll('.projects-grid .proj-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        projCards.forEach((c) => {
+          c.style.display = (f === 'all' || c.dataset.category.includes(f)) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy email
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('maa301@sfu.ca');
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Copied maa301@sfu.ca ✓';
+        setTimeout(() => (copyBtn.textContent = prev), 2200);
+      } catch {
+        window.location.href = 'mailto:maa301@sfu.ca';
+      }
+    });
+
+    // Crisp HiDPI Canvas Helper
+    function setupHiDPI(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.max(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawGrid(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.065)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 22) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 22) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    }
+
+    function drawGear(ctx, cx, cy, rOuter, rInner, teeth, angle, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (let i = 0; i < teeth; i++) {
+        const a0 = (i / teeth) * Math.PI * 2;
+        const a1 = a0 + (Math.PI / teeth) * 0.42;
+        const a2 = a0 + (Math.PI / teeth) * 0.58;
+        const a3 = a0 + (Math.PI / teeth) * 0.95;
+        ctx.lineTo(Math.cos(a0) * rInner, Math.sin(a0) * rInner);
+        ctx.lineTo(Math.cos(a1) * rOuter, Math.sin(a1) * rOuter);
+        ctx.lineTo(Math.cos(a2) * rOuter, Math.sin(a2) * rOuter);
+        ctx.lineTo(Math.cos(a3) * rInner, Math.sin(a3) * rInner);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, rInner * 0.45, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Background Hero Circuit Network (slower)
+    const bgCanvas = document.getElementById('hero-canvas');
+    let bgNodes = [];
+    function initBgNodes() {
+      const { w, h } = setupHiDPI(bgCanvas);
+      bgNodes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22
+      }));
+    }
+    initBgNodes();
+    window.addEventListener('resize', initBgNodes);
+
+    // Master animation loop (calm, slow speed)
+    let t = 0;
+    const sortPart=document.getElementById('sortPart'), sortGate=document.getElementById('sortGate'), sortState=document.getElementById('sortState');
+    let sortClock=0, previousFrame=performance.now();
+    function renderAll() {
+      const now=performance.now();
+      if(!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sortClock += Math.min(80,now-previousFrame)/1000;
+        const blue=sortClock%10>=5, time=sortClock%5;
+        const distance=150*Math.max(0,time-1.47);
+        let x=time<1 ? 30+150*time : 180+distance, y=0;
+        if(blue && x>425){
+          const run=x-425;
+          x=425+Math.min(98,run*0.574);
+          y=Math.min(128,run*0.819);
+        }
+        const sweep=Math.max(0,Math.min(1,(time-1.12)/.35));
+        const angle=55*(blue?sweep:1-sweep);
+        sortGate.setAttribute('transform','rotate('+angle+' 410 -55)');
+        sortPart.setAttribute('transform','translate('+Math.min(x,640)+' '+y+')');
+        sortPart.setAttribute('fill',blue?'#428bd9':'#e65e73');
+        sortPart.setAttribute('opacity',Math.min(1,(5-time)*5,time*5));
+        sortState.textContent=(time<1?'FEED':time<1.12?'RGB / INSPECT':(blue?'BLUE':'RED')+' / '+(time<1.47?'SET GATE':(blue?y>122:x>585)?'CONFIRMED':'TRANSFER'));
+      }
+      previousFrame=now;
+      if (!paused) t += 0.011;
+
+      // 0. Hero background particles
+      {
+        const { ctx, w, h } = setupHiDPI(bgCanvas);
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < bgNodes.length; i++) {
+          const n = bgNodes[i];
+          if (!paused) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+          }
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.65)';
+          ctx.beginPath(); ctx.arc(n.x, n.y, 1.4, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < bgNodes.length; j++) {
+            const m = bgNodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - d / 130) * 0.22})`;
+              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // 1. Hero Robotic Arm (gripper accurately faces & tracks the moving parcel)
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('hero-arm-canvas'));
+        drawGrid(ctx, w, h);
+
+        // Curved conveyor path on left
+        const pStart = { x: w * 0.08, y: h * 0.72 };
+        const pCtrl = { x: w * 0.34, y: h * 0.50 };
+        const pEnd = { x: w * 0.60, y: h * 0.64 };
+
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pStart.x, pStart.y); ctx.quadraticCurveTo(pCtrl.x, pCtrl.y, pEnd.x, pEnd.y); ctx.stroke();
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(pStart.x, pStart.y + 18); ctx.quadraticCurveTo(pCtrl.x, pCtrl.y + 18, pEnd.x, pEnd.y + 18); ctx.stroke();
+
+        // Cross ribs along conveyor
+        for (let s = 0.08; s <= 0.94; s += 0.085) {
+          const x = (1 - s) * (1 - s) * pStart.x + 2 * (1 - s) * s * pCtrl.x + s * s * pEnd.x;
+          const y = (1 - s) * (1 - s) * pStart.y + 2 * (1 - s) * s * pCtrl.y + s * s * pEnd.y;
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 18); ctx.stroke();
+        }
+
+        // Moving parcel position along curve
+        const u = (Math.sin(t * 0.55) + 1) * 0.5 * 0.8 + 0.1;
+        const px = (1 - u) * (1 - u) * pStart.x + 2 * (1 - u) * u * pCtrl.x + u * u * pEnd.x;
+        const py = (1 - u) * (1 - u) * pStart.y + 2 * (1 - u) * u * pCtrl.y + u * u * pEnd.y - 6;
+
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.2)'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(px - 13, py - 9, 26, 18, 5); ctx.fill(); ctx.stroke();
+
+        // Robotic arm base on right
+        const bx = w * 0.78, by = h * 0.76;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(bx, by, 34, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        const shoulder = { x: bx, y: by - 14 };
+        const elbow = { x: bx - 44, y: by - 82 + Math.sin(t * 0.55) * 6 };
+        const wrist = { x: elbow.x - 52 + (u - 0.5) * 28, y: elbow.y - 26 + (py - h * 0.58) * 0.25 };
+
+        // Upper & lower arm links
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(shoulder.x, shoulder.y); ctx.lineTo(elbow.x, elbow.y); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(elbow.x, elbow.y); ctx.lineTo(wrist.x, wrist.y); ctx.stroke();
+
+        // Angle from wrist DIRECTLY toward parcel
+        const aimAngle = Math.atan2(py - wrist.y, px - wrist.x);
+
+        // Optical targeting line
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(wrist.x, wrist.y); ctx.lineTo(px, py); ctx.stroke();
+        ctx.restore();
+
+        // Gripper jaws facing the parcel
+        ctx.save();
+        ctx.translate(wrist.x, wrist.y);
+        ctx.rotate(aimAngle);
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(4, -5); ctx.quadraticCurveTo(18, -11, 26, -4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(4, 5); ctx.quadraticCurveTo(18, 11, 26, 4); ctx.stroke();
+        ctx.restore();
+
+        // Joint bearings
+        [shoulder, elbow, wrist].forEach((j, idx) => {
+          ctx.fillStyle = '#070b14'; ctx.strokeStyle = idx === 1 ? '#34d399' : '#22d3ee'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(j.x, j.y, idx === 0 ? 8 : 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillText('TARGET_LOCK: OK', 12, 22);
+      }
+
+      // 2. Sorting Station
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('sim-sorter'));
+        drawGrid(ctx, w, h);
+        const beltY = h * 0.56;
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(24, beltY, w - 122, 22, 11); ctx.stroke();
+
+        for (let x = 36; x < w - 110; x += 38) {
+          ctx.beginPath(); ctx.arc(x, beltY + 11, 7, 0, Math.PI * 2); ctx.stroke();
+          const a = t * 1.6;
+          ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * 5, beltY + 11 - Math.sin(a) * 5); ctx.lineTo(x + Math.cos(a) * 5, beltY + 11 + Math.sin(a) * 5); ctx.stroke();
+        }
+
+        // Camera & FOV cone
+        const camX = w * 0.38;
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#34d399';
+        ctx.beginPath(); ctx.roundRect(camX - 16, 28, 32, 16, 4); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.translate(camX, 44); ctx.rotate(Math.sin(t * 0.9) * 0.2);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.14)';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-34, beltY - 44); ctx.lineTo(34, beltY - 44); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        // Parcels
+        [0, 1, 2].forEach((i) => {
+          const span = Math.max(120, w - 150);
+          const px = 30 + ((t * 36 + i * (span / 3)) % span);
+          const col = i === 0 ? '#22d3ee' : i === 1 ? '#34d399' : '#fbbf24';
+          ctx.fillStyle = col + '2e'; ctx.strokeStyle = col;
+          ctx.beginPath(); ctx.roundRect(px, beltY - 18, 22, 16, 4); ctx.fill(); ctx.stroke();
+        });
+
+        // 3 Bins
+        [0.44, 0.57, 0.70].forEach((frac, idx) => {
+          const bx = w * frac;
+          ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.roundRect(bx, h - 38, 42, 24, 5); ctx.stroke();
+          ctx.fillStyle = '#94a3b8'; ctx.font = '8px "JetBrains Mono", monospace';
+          ctx.fillText(`BIN ${idx + 1}`, bx + 8, h - 23);
+        });
+
+        // Control box & E-stop
+        const ex = w - 82;
+        ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.roundRect(ex, 44, 62, 68, 8); ctx.stroke();
+        ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.arc(ex + 31, 66, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '7.5px "JetBrains Mono", monospace';
+        ctx.fillText('E-STOP', ex + 14, 88); ctx.fillText('CTRL', ex + 20, 102);
+      }
+
+      // 3. Robot Drive Assembly
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('sim-drive'));
+        drawGrid(ctx, w, h);
+        const cy = h * 0.54;
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(24, cy - 24, 78, 48, 8); ctx.fill(); ctx.stroke();
+        for (let y = cy - 16; y <= cy + 16; y += 8) {
+          ctx.strokeStyle = 'rgba(34,211,238,0.3)';
+          ctx.beginPath(); ctx.moveTo(32, y); ctx.lineTo(94, y); ctx.stroke();
+        }
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5.5;
+        ctx.beginPath(); ctx.moveTo(102, cy); ctx.lineTo(w - 72, cy); ctx.stroke();
+
+        drawGear(ctx, w * 0.34, cy, 31, 24, 14, t * 0.9, '#22d3ee');
+        drawGear(ctx, w * 0.46, cy, 24, 18, 11, -t * 1.15 + 0.25, '#34d399');
+
+        const wx = w - 68;
+        ctx.save(); ctx.translate(wx, cy); ctx.rotate(t * 0.9);
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5;
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 42, Math.sin(a) * 42); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 4. Study Sprout — Cute Cherry Blossom matching live app
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('sim-sprout'));
+        drawGrid(ctx, w, h);
+
+        const cx = Math.min(82, w * 0.28);
+        const cy = h * 0.56;
+        const glow = ctx.createRadialGradient(cx, cy, 6, cx, cy, 52);
+        glow.addColorStop(0, 'rgba(245, 250, 236, 0.24)');
+        glow.addColorStop(0.7, 'rgba(245, 250, 236, 0.08)');
+        glow.addColorStop(1, 'rgba(245, 250, 236, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(cx, cy, 52, 0, Math.PI * 2); ctx.fill();
+
+        const scale = 0.88 + Math.sin(t * 0.9) * 0.035;
+        const sway = Math.sin(t * 0.55) * 0.05;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(sway);
+        ctx.scale(scale, scale);
+
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / 5 - Math.PI / 2);
+          const grad = ctx.createRadialGradient(0, -24, 4, 0, -18, 28);
+          grad.addColorStop(0, '#ff8eb8');
+          grad.addColorStop(0.55, '#ff5c93');
+          grad.addColorStop(1, '#e8437f');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-18, -8, -22, -32, -7, -38);
+          ctx.lineTo(0, -32);
+          ctx.lineTo(7, -38);
+          ctx.bezierCurveTo(22, -32, 18, -8, 0, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 224, 236, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(-5, -24, 8, Math.PI * 0.95, Math.PI * 1.45);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = '#ffd1e8'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        for (let i = 0; i < 5; i++) {
+          const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+          const tx = Math.cos(a) * 14, ty = Math.sin(a) * 14;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tx, ty); ctx.stroke();
+          ctx.fillStyle = '#f3d9ff';
+          ctx.beginPath(); ctx.arc(tx, ty, 3.8, 0, Math.PI * 2); ctx.fill();
+        }
+
+        const cGrad = ctx.createRadialGradient(-2, -2, 1, 0, 0, 9);
+        cGrad.addColorStop(0, '#ffffff');
+        cGrad.addColorStop(1, '#e4c7ff');
+        ctx.fillStyle = cGrad;
+        ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        const stages = ['01 / SEED', '02 / SPROUT', '03 / LEAF', '04 / BLOOMING'];
+        const activeIdx = Math.floor(t * 0.45) % 4;
+        const rx = cx + 64;
+        const rw = Math.max(96, w - rx - 14);
+        stages.forEach((lbl, i) => {
+          const y = 38 + i * 27;
+          const active = i <= activeIdx;
+          ctx.fillStyle = active ? 'rgba(255, 92, 147, 0.16)' : 'rgba(15, 23, 42, 0.65)';
+          ctx.strokeStyle = active ? 'rgba(255, 118, 168, 0.85)' : 'rgba(148, 163, 184, 0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(rx, y, rw, 20, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = active ? '#ffb3ce' : '#64748b';
+          ctx.font = '600 8.5px "JetBrains Mono", monospace';
+          ctx.fillText((active ? '✓ ' : '○ ') + lbl, rx + 9, y + 13);
+        });
+      }
+
+      // 5. WEIN Sonar Mesh
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('sim-wein'));
+        drawGrid(ctx, w, h);
+        const mid = { x: w * 0.5, y: h * 0.56, lbl: 'WEIN' };
+        const outer = [
+          { x: w * 0.16, y: h * 0.36, lbl: 'MAP', col: '#22d3ee' },
+          { x: w * 0.20, y: h * 0.78, lbl: 'GRP', col: '#34d399' },
+          { x: w * 0.84, y: h * 0.36, lbl: 'SYNC', col: '#34d399' },
+          { x: w * 0.80, y: h * 0.78, lbl: 'PLAN', col: '#22d3ee' }
+        ];
+
+        const ping = 14 + ((t * 16) % 42);
+        ctx.strokeStyle = `rgba(34, 211, 238, ${Math.max(0, 1 - ping / 56) * 0.45})`;
+        ctx.beginPath(); ctx.arc(mid.x, mid.y, ping, 0, Math.PI * 2); ctx.stroke();
+
+        outer.forEach((n, idx) => {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.quadraticCurveTo(mid.x, n.y, mid.x, mid.y); ctx.stroke();
+          const s = ((t * 0.32 + idx * 0.25) % 1);
+          const qx = (1 - s) * (1 - s) * n.x + 2 * (1 - s) * s * mid.x + s * s * mid.x;
+          const qy = (1 - s) * (1 - s) * n.y + 2 * (1 - s) * s * n.y + s * s * mid.y;
+          ctx.fillStyle = n.col; ctx.beginPath(); ctx.arc(qx, qy, 3.2, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#070b14'; ctx.strokeStyle = n.col; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(n.x, n.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0'; ctx.font = '600 7.5px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center'; ctx.fillText(n.lbl, n.x, n.y + 3);
+        });
+
+        ctx.fillStyle = '#070b14'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(mid.x, mid.y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.font = '600 8px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.fillText(mid.lbl, mid.x, mid.y + 3);
+        ctx.textAlign = 'left';
+      }
+
+      // 6. Autonomous Robotics Closed-Loop PID
+      {
+        const { ctx, w, h } = setupHiDPI(document.getElementById('sim-robotics'));
+        drawGrid(ctx, w, h);
+        const bw = Math.min(76, w * 0.22);
+        const xs = [w * 0.08, w * 0.5 - bw / 2, w * 0.92 - bw];
+        const labels = ['SENSE', 'THINK', 'ACT'];
+        const cols = ['#22d3ee', '#34d399', '#22d3ee'];
+        const by = 48;
+
+        xs.forEach((x, i) => {
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = cols[i]; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x, by, bw, 32, 16); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f1f5f9'; ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center'; ctx.fillText(labels[i], x + bw / 2, by + 19);
+        });
+        ctx.textAlign = 'left';
+
+        // Connectors
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(xs[0] + bw, by + 16); ctx.lineTo(xs[1], by + 16); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xs[1] + bw, by + 16); ctx.lineTo(xs[2], by + 16); ctx.stroke();
+
+        // Feedback dashed path
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
+        ctx.setLineDash([5, 4]); ctx.lineDashOffset = -t * 14;
+        ctx.beginPath();
+        ctx.moveTo(xs[2] + bw / 2, by + 32);
+        ctx.lineTo(xs[2] + bw / 2, by + 58);
+        ctx.lineTo(xs[0] + bw / 2, by + 58);
+        ctx.lineTo(xs[0] + bw / 2, by + 32);
+        ctx.stroke();
+        ctx.restore();
+
+        // Live PID waveform
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let x = 22; x < w - 22; x += 4) {
+          const y = h - 24 + Math.sin(x * 0.06 - t * 2.2) * 8 * Math.exp(-Math.abs(x - w * 0.5) / 140);
+          if (x === 22) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(renderAll);
+    }
+    renderAll();
+  </script>
+  <script>
+    // Pointer telemetry: a short, fading line follows the real pointer.
+    // It never intercepts clicks, and is disabled on touch/reduced motion.
+    (() => {
+      const canvas = document.getElementById('cursor-trace');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const finePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const panels = '.hero-visual, .about-card, .proj-card, .skill-card, .timeline-item, .contact-bar';
+      const trailLife = 380;
+      const maxPoints = 38;
+      let width = 0, height = 0, frame = 0;
+      let points = [], current = null, activePanel = null;
+
+      function enabled() {
+        return finePointer.matches && !reduced.matches &&
+          !document.body.classList.contains('animations-paused');
+      }
+
+      function fitCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        points = [];
+        current = null;
+      }
+
+      function clearPanel() {
+        if (!activePanel) return;
+        activePanel.classList.remove('pointer-spotlight');
+        activePanel.style.removeProperty('--pointer-x');
+        activePanel.style.removeProperty('--pointer-y');
+        activePanel = null;
+      }
+
+      function clear() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        points = [];
+        current = null;
+        clearPanel();
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      function updatePanel(event) {
+        const target = event.target instanceof Element ? event.target : null;
+        const panel = target && target.closest(panels);
+        if (panel !== activePanel) {
+          clearPanel();
+          activePanel = panel;
+          if (activePanel) activePanel.classList.add('pointer-spotlight');
+        }
+        if (!activePanel) return;
+        const bounds = activePanel.getBoundingClientRect();
+        activePanel.style.setProperty('--pointer-x', (event.clientX - bounds.left).toFixed(1) + 'px');
+        activePanel.style.setProperty('--pointer-y', (event.clientY - bounds.top).toFixed(1) + 'px');
+      }
+
+      function render(now) {
+        frame = 0;
+        if (!enabled()) { clear(); return; }
+        ctx.clearRect(0, 0, width, height);
+        points = points.filter(p => now - p.t < trailLife);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 1; i < points.length; i++) {
+          const a = points[i - 1], b = points[i];
+          const alpha = Math.max(0, 1 - (now - b.t) / trailLife);
+          if (Math.hypot(b.x - a.x, b.y - a.y) > 170) continue;
+          // Broader low-opacity glow underneath a precise cyan trace.
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = 'rgba(34, 211, 238, ' + (0.15 * alpha) + ')';
+          ctx.lineWidth = 6 * alpha + 1;
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(111, 237, 255, ' + (0.76 * alpha) + ')';
+          ctx.lineWidth = 0.55 + 1.35 * alpha;
+          ctx.stroke();
+        }
+
+        // A small dashed targeting ring is shown around the normal cursor.
+        if (current) {
+          const fade = Math.max(0, 1 - (now - current.t) / 620);
+          if (fade > 0) {
+            const r = current.interactive ? 14 : 10;
+            ctx.save();
+            ctx.strokeStyle = current.interactive
+              ? 'rgba(52, 211, 153, ' + (0.8 * fade) + ')'
+              : 'rgba(34, 211, 238, ' + (0.82 * fade) + ')';
+            ctx.lineWidth = 1.15;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.arc(current.x, current.y, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+          } else current = null;
+        }
+
+        if (points.length || current) frame = requestAnimationFrame(render);
+      }
+
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || !enabled()) { clear(); return; }
+        const x = event.clientX, y = event.clientY, t = performance.now();
+        if (current && t - current.t > trailLife) points = [];
+        const last = points[points.length - 1];
+        if (!last || Math.hypot(x - last.x, y - last.y) >= 2) {
+          points.push({x, y, t});
+          if (points.length > maxPoints) points.shift();
+        }
+        const target = event.target instanceof Element ? event.target : null;
+        current = {x, y, t, interactive: Boolean(target && target.closest('a, button, input, select, textarea, [role="button"]'))};
+        updatePanel(event);
+        if (!frame) frame = requestAnimationFrame(render);
+      }, {passive: true});
+
+      // Clear on window exit, tab changes, pause, touch, or settings changes.
+      document.documentElement.addEventListener('pointerleave', clear);
+      document.addEventListener('pointercancel', clear);
+      window.addEventListener('blur', clear);
+      window.addEventListener('resize', () => { clear(); fitCanvas(); }, {passive: true});
+      window.addEventListener('scroll', clearPanel, {passive: true});
+      document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
+      document.getElementById('pause-toggle').addEventListener('click', clear);
+      finePointer.addEventListener('change', clear);
+      reduced.addEventListener('change', clear);
+      fitCanvas();
+    })();
+  </script>
 </body>
 </html>
